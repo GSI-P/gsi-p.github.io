@@ -237,8 +237,46 @@ def format_entry(entry):
     entry_type = entry.get("gsip_type", "")
     year = entry.get("year", "")
 
+    # Conference proceedings
+    if entry_type == "Conference Proceedings":
+        details = []
+
+        booktitle = clean_text(entry.get("booktitle", ""))
+        if booktitle:
+            details.append(booktitle)
+
+        volume = entry.get("volume", "")
+        if volume:
+            details.append(f"vol. {volume}")
+
+        if year:
+            details.append(year)
+
+        pages = entry.get("pages", "")
+        if pages:
+            if "--" in pages or "-" in pages:
+                details.append(f"pp. {pages}")
+            else:
+                details.append(f"article {pages}")
+
+        if details:
+            html += (
+                '<div class="paper-journal">'
+                + ", ".join(details)
+                + '</div>\n'
+            )
+
+        doi = entry.get("doi", "")
+        if doi:
+            html += (
+                f'<div class="paper-journal">'
+                f'<a href="https://doi.org/{doi}" target="_blank">'
+                f'DOI</a>'
+                f'</div>\n'
+            )
+
     # Journal articles
-    if entry_type in PUBLICATION_TYPES:
+    elif entry_type in PUBLICATION_TYPES:
 
         journal = clean_text(
             entry.get("journal", "")
@@ -352,9 +390,13 @@ def generate_page(filename, title, groups):
 
     for group_name, entries in groups.items():
 
+        display_name = group_name
+        if group_name == "Conference Proceedings":
+            display_name = "Recent Conference Proceedings (2021–2025)"
+
         html += (
             '<div class="pub-area">\n'
-            f'<h2>{group_name}</h2>\n'
+            f'<h2>{display_name}</h2>\n'
         )
 
         for entry in sort_by_year(entries):
