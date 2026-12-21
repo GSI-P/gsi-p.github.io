@@ -140,6 +140,12 @@ def html_header(title):
     Generate common HTML page header.
     """
 
+    intro_html = (
+        "<p>Selected journal articles and conference papers from recent years.</p>\n\n"
+        if title == "Publications"
+        else ""
+    )
+
     return f"""
 <!DOCTYPE html>
 <html lang="en">
@@ -188,7 +194,7 @@ def html_header(title):
 
 <h1>{title}</h1>
 
-"""
+{intro_html}"""
 
 
 def html_footer():
@@ -390,13 +396,9 @@ def generate_page(filename, title, groups):
 
     for group_name, entries in groups.items():
 
-        display_name = group_name
-        if group_name == "Conference Proceedings":
-            display_name = "Recent Conference Proceedings (2021–2025)"
-
         html += (
             '<div class="pub-area">\n'
-            f'<h2>{display_name}</h2>\n'
+            f'<h2>{group_name}</h2>\n'
         )
 
         for entry in sort_by_year(entries):
