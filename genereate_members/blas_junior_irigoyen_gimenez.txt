@@ -9,6 +9,7 @@ website:
 scholar:
 github:
 photo: auto
+updated: Dec 21, 2026
 
 research:
 Research and development of silicon detector technologies for imaging sensors, astronomical instrumentation, and ultra-sensitive particle detectors for particle physics experiments. Development of readout systems for Skipper CCDs featuring multiple non-destructive readout amplifiers, sub-electron noise, and high-speed operation. Optical characterization of back-illuminated CCDs for astronomical instrumentation, cryogenic packaging, post-processing techniques to improve quantum efficiency, and photon collection.

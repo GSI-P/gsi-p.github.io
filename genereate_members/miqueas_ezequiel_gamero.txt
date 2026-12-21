@@ -1,0 +1,26 @@
+name: Miqueas Ezequiel Gamero
+position: Ph.D. Fellow
+institution: CONICET / Universidad Nacional del Sur
+department: Instituto de Investigaciones en Ingeniería Eléctrica "Alfredo Desages" (IIIE)
+group: GSIP
+email:
+orcid:
+website:
+scholar:
+github:
+photo: miqueas_ezequiel_gamero.jpg
+updated: Dec 21, 2026
+
+research:
+Ultrasensitive silicon sensors, Skipper-CCD and MAS-CCD readout, low-noise instrumentation, sensor characterization, and applications in astronomy and precision current metrology.
+
+bio:
+Miqueas Ezequiel Gamero is a Ph.D. Fellow at CONICET and Universidad Nacional del Sur (UNS), working at the Instituto de Investigaciones en Ingeniería Eléctrica "Alfredo Desages" (IIIE). His research focuses on ultrasensitive silicon detectors, including Skipper-CCD and MAS-CCD technologies, and their applications in astronomy and precision current metrology.
+
+interests:
+- Skipper CCDs
+- MAS-CCD sensors
+- Silicon detectors
+- Scientific instrumentation
+- Astronomy
+- Precision current metrology

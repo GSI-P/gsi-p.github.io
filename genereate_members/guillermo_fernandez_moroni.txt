@@ -1,0 +1,25 @@
+name: Guillermo Fernández Moroni
+position: Fermilab Scientist / CASE Associate / Honorary Professor (UNS)
+institution: Fermi National Accelerator Laboratory / University of Chicago / Universidad Nacional del Sur
+department: Department of Astronomy and Astrophysics, University of Chicago
+group: GSIP
+email:
+orcid:
+website:
+scholar:
+github:
+photo: guillermo_fernandez_moroni.jpg
+updated: Dec 21, 2026
+
+research:
+Silicon detectors and CCD image sensors, low-noise instrumentation, particle astrophysics, and next-generation detectors for astronomical surveys.
+
+bio:
+Guillermo Fernández Moroni is a scientist at Fermi National Accelerator Laboratory (Fermilab) and a CASE Associate in the Department of Astronomy and Astrophysics at the University of Chicago. He was recently named an Honorary Professor at Universidad Nacional del Sur (UNS). His research focuses on silicon detectors and low-noise CCD image sensors for particle physics and astronomical applications.
+
+interests:
+- Silicon detectors
+- CCD image sensors
+- Low-noise instrumentation
+- Particle astrophysics
+- Astronomical instrumentation

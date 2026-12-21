@@ -1,0 +1,27 @@
+name: Agustín J. Lapi
+position: Postdoctoral Scholar
+institution: University of Chicago
+department: Department of Astronomy and Astrophysics
+group: GSIP
+email:
+orcid:
+website:
+scholar:
+github:
+photo: agustin_j_lapi.jpg
+updated: Dec 21, 2026
+
+research:
+Low-noise silicon imaging sensors, Skipper-CCD and MAS-CCD technologies, detector readout, and characterization for astronomical instrumentation.
+
+bio:
+Agustín J. Lapi is a Postdoctoral Scholar in the Department of Astronomy and Astrophysics at the University of Chicago. He earned the degree of Doctor en Ingeniería Eléctrica from Universidad Nacional del Sur (UNS), where his doctoral research focused on faster readout methods for Skipper-CCD sensors, including MAS-CCD and Skipper-CMOS technologies.
+
+thesis: https://repositoriodigital.uns.edu.ar/handle/123456789/7066
+
+interests:
+- Skipper CCDs
+- MAS-CCD sensors
+- Low-noise imaging
+- Detector readout
+- Astronomical instrumentation

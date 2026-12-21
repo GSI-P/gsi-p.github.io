@@ -4,162 +4,95 @@ import html
 
 folder = Path(__file__).parent
 
-# ----------------------------------------------------------------------
-# Read one profile
-# ----------------------------------------------------------------------
+
 def read_profile(txtfile):
     data = {}
+    fields = {"name", "position", "institution", "department", "group", "email", "orcid", "website", "scholar", "github", "photo", "updated", "research", "bio", "thesis", "interests"}
+    current_field = None
+    for line in txtfile.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if ":" in stripped and stripped.split(":", 1)[0].lower() in fields:
+            key, value = stripped.split(":", 1)
+            current_field = key.lower()
+            data[current_field] = value.strip()
+        elif current_field:
+            data[current_field] = f"{data.get(current_field, '')} {stripped}".strip()
 
-    with open(txtfile, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-
-            if not line or ":" not in line:
-                continue
-
-            k, v = line.split(":", 1)
-            data[k.strip().lower()] = v.strip()
-
-    stem = txtfile.stem
-
-    for ext in [".png", ".jpg", ".jpeg"]:
-        img = folder / (stem + ext)
-        if img.exists():
-            data["image"] = img.name
-            break
-    else:
-        data["image"] = "no_pic.png"
-
+    photo = data.get("photo", "auto")
+    image = folder / photo if photo != "auto" else None
+    if not image or not image.is_file():
+        image = next((folder / f"{txtfile.stem}{ext}" for ext in (".png", ".jpg", ".jpeg") if (folder / f"{txtfile.stem}{ext}").is_file()), folder / "no_pic.png")
+    data["image"] = image.name
     return data
 
 
-profiles = []
+def esc(value):
+    return html.escape(value, quote=True)
 
-for txt in sorted(folder.glob("*.txt")):
-    profiles.append(read_profile(txt))
 
-# ----------------------------------------------------------------------
-# HTML
-# ----------------------------------------------------------------------
-
-cards = ""
-
-for p in profiles:
-
-    name = html.escape(p.get("name", ""))
-    position = html.escape(p.get("position", ""))
-    institution = html.escape(p.get("institution", ""))
-    email = html.escape(p.get("email", ""))
-    webpage = p.get("webpage", "")
-    scholar = p.get("scholar", "")
-    orcid = p.get("orcid", "")
-    bio = html.escape(p.get("bio", ""))
-
-    extra = ""
-
-    if institution:
-        extra += f'<p><strong>Institution:</strong> {institution}</p>\n'
-
-    if email:
-        extra += f'<p><strong>Email:</strong> <a href="mailto:{email}">{email}</a></p>\n'
-
-    if webpage:
-        extra += f'<p><strong>Web:</strong> <a href="{webpage}" target="_blank">Website</a></p>\n'
-
-    if scholar:
-        extra += f'<p><strong>Google Scholar:</strong> <a href="{scholar}" target="_blank">Profile</a></p>\n'
-
-    if orcid:
-        extra += f'<p><strong>ORCID:</strong> <a href="{orcid}" target="_blank">{orcid}</a></p>\n'
-
-    if bio:
-        extra += f'<p>{bio}</p>\n'
-
-    cards += f"""
-<div class="member-card">
-    <img src="{p['image']}" alt="{name}">
+cards = []
+for profile_file in sorted(folder.glob("*.txt")):
+    p = read_profile(profile_file)
+    name = esc(p.get("name", ""))
+    position = esc(p.get("position", ""))
+    image = esc(f"genereate_members/{p['image']}")
+    details = []
+    for key, label in (("institution", "Institution"), ("department", "Department")):
+        if p.get(key):
+            details.append(f"<p><strong>{label}:</strong> {esc(p[key])}</p>")
+    if p.get("bio"):
+        details.append(f"<p>{esc(p['bio'])}</p>")
+    if p.get("thesis"):
+        details.append(f'<p><strong>Doctoral thesis:</strong> <a href="{esc(p["thesis"])}">View thesis in the UNS repository</a></p>')
+    if p.get("research"):
+        details.append(f"<p><strong>Research:</strong> {esc(p['research'])}</p>")
+    if p.get("updated"):
+        details.append(f"<p class=\"member-updated\"><small>Last updated: {esc(p['updated'])}</small></p>")
+    cards.append(f"""<article class="member-card">
+    <img src="{image}" alt="Portrait of {name}" loading="lazy">
     <div class="member-info">
         <h3>{name}</h3>
         <h4>{position}</h4>
-        {extra}
+        {''.join(details)}
     </div>
-</div>
+</article>""")
 
-"""
-
-html_page = f"""<!DOCTYPE html>
+page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>People</title>
-
-<style>
-
-body {{
-    font-family: Arial, Helvetica, sans-serif;
-    max-width:1200px;
-    margin:auto;
-    padding:40px;
-    background:#fafafa;
-}}
-
-h1 {{
-    text-align:center;
-    margin-bottom:40px;
-}}
-
-.member-card {{
-    display:flex;
-    gap:24px;
-    background:white;
-    border-radius:10px;
-    padding:20px;
-    margin-bottom:24px;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
-}}
-
-.member-card img {{
-    width:180px;
-    height:180px;
-    object-fit:cover;
-    border-radius:10px;
-}}
-
-.member-info {{
-    flex:1;
-}}
-
-.member-info h3 {{
-    margin:0;
-}}
-
-.member-info h4 {{
-    margin-top:5px;
-    color:#555;
-    font-weight:normal;
-}}
-
-.member-info p {{
-    margin:8px 0;
-}}
-
-</style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>People - GSIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
+<header>
+<nav>
+    <a href="index.html#research">Research</a>
+    <a href="people.html">People</a>
+    <a href="publications.html">Publications</a>
+    <a href="theses_projects.html">Theses &amp; Projects</a>
+    <a href="projects.html">Developments</a>
+    <a href="workshops_activities.html">Workshops &amp; Activities</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="index.html#contact">Contact</a>
+</nav>
+</header>
+<main class="people-page">
 <h1>People</h1>
-
-{cards}
-
+<p class="people-intro">Meet the researchers of the Group of Sensors, Instrumentation and Processing.</p>
+{''.join(cards)}
+</main>
+<footer>GSIP — Group of Sensors, Instrumentation and Processing</footer>
 </body>
 </html>
 """
 
-outfile = folder / "people.html"
-
-with open(outfile, "w", encoding="utf-8") as f:
-    f.write(html_page)
-
+outfile = folder.parent / "people.html"
+outfile.write_text(page, encoding="utf-8")
 print("Generated:", outfile)

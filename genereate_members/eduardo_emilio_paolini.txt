@@ -1,0 +1,24 @@
+name: Eduardo Emilio Paolini
+position: Associate Professor / CIC Principal Researcher
+institution: Universidad Nacional del Sur / Comisión de Investigaciones Científicas de la Provincia de Buenos Aires
+department: Departamento de Ingeniería Eléctrica y de Computadoras; Instituto de Investigaciones en Ingeniería Eléctrica "Alfredo Desages" (IIIE)
+group: GSIP
+email:
+orcid:
+website:
+scholar:
+github:
+photo: eduardo_emilio_paolini.jpg
+updated: Dec 21, 2026
+
+research:
+Digital signal processing, modulation techniques for switched systems to reduce harmonic distortion, and noise reduction in CCD image sensors.
+
+bio:
+Eduardo Emilio Paolini is an Associate Professor at Universidad Nacional del Sur (UNS) and a Principal Researcher at the Comisión de Investigaciones Científicas de la Provincia de Buenos Aires (CIC). He works at the Instituto de Investigaciones en Ingeniería Eléctrica "Alfredo Desages" (IIIE). His research focuses on digital signal processing, modulation for switched systems, and noise reduction in CCD image sensors.
+
+interests:
+- Digital signal processing
+- Modulation for switched systems
+- CCD image sensors
+- Noise reduction

@@ -1,0 +1,27 @@
+name: Claudio Rodrigo Chávez Blanco
+position: Researcher
+institution: Fermi National Accelerator Laboratory (Fermilab)
+department: 
+group: GSIP
+email:
+orcid:
+website:
+scholar:
+github:
+photo: claudio_chavez_blanco.jpg
+updated: Dec 21, 2026
+
+research:
+Low-noise readout electronics and instrumentation for Skipper-CCD sensors, including systems for dark matter experiments.
+
+bio:
+Claudio Rodrigo Chávez Blanco is a researcher at Fermi National Accelerator Laboratory (Fermilab). He earned the degree of Doctor en Ingeniería Eléctrica from Universidad Nacional del Sur (UNS), where his doctoral research focused on scalable, low-noise distributed readout electronics for Skipper-CCD sensors used in the OSCURA experiment.
+
+thesis: https://repositoriodigital.uns.edu.ar/handle/123456789/7555
+
+interests:
+- Skipper-CCD sensors
+- Low-noise electronics
+- Detector readout
+- Scientific instrumentation
+- Dark matter experiments

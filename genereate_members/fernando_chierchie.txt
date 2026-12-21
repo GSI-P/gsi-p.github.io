@@ -1,5 +1,5 @@
 name: Fernando Chierchie
-position: Independent Researcher
+position: Independent Researcher / Assistant Professor (UNS)
 institution: CONICET / Universidad Nacional del Sur
 department: Instituto de Investigaciones en Ingeniería Eléctrica "Alfredo Desages" (IIIE)
 group: GSIP
@@ -9,6 +9,7 @@ website:
 scholar:
 github:
 photo: auto
+updated: Dec 21, 2026
 
 research:
 Low-noise electronics, digital signal processing, Skipper CCDs, scientific instrumentation, precision current metrology.

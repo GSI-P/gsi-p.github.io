@@ -159,3 +159,37 @@ footer {
     color:#555;
 
 }
+
+/* People */
+.people-page {
+    max-width: 1000px;
+    margin: 90px auto 0;
+    padding: 70px 20px;
+}
+.people-page > h1 { text-align: center; }
+.people-intro { text-align: center; margin: 0 0 40px; }
+.member-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    background: #f7f9ff;
+    border-left: 4px solid #0044cc;
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+.member-card img {
+    width: 180px;
+    height: 180px;
+    flex: 0 0 180px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.member-info h3 { font-size: 1.35em; }
+.member-info h4 { color: #555; font-weight: 400; margin-bottom: 12px; }
+.member-info p { margin: 8px 0; }
+.member-updated { color: #666; }
+@media (max-width: 640px) {
+    .member-card { flex-direction: column; }
+    .member-card img { width: 140px; height: 140px; flex-basis: 140px; }
+}
