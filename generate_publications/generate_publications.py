@@ -252,6 +252,10 @@ def format_entry(entry):
         if year:
             details.append(year)
 
+        note = clean_text(entry.get("note", ""))
+        if note:
+            details.append(note)
+
         if details:
             html += (
                 '<div class="paper-journal">'
